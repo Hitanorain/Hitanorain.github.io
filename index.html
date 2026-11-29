@@ -7,8 +7,6 @@
 <meta name="description" content="Hitanorain 做的网页游戏合集：欢乐连连看、观星者基金、织星、星叶守望、企鹅跑酷、Moon英语；还有影像放映厅里用代码渲染的短片《枯山水》《茶室》和网页动画《天外来客》。">
 <meta name="theme-color" content="#1b1636">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd27a'/%3E%3Cstop offset='1' stop-color='%23ff8fc8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%231b1636'/%3E%3Cpath d='M40 12a20 20 0 1 0 12 28A16 16 0 0 1 40 12z' fill='url(%23g)'/%3E%3Ccircle cx='46' cy='18' r='3' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg0: #141029; --bg1: #241a4a; --bg2: #3b2a5e;
@@ -35,7 +33,7 @@
   .moon { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; transform: rotate(-20deg);
     box-shadow: inset 14px -6px 0 0 #ffd88a; filter: drop-shadow(0 0 14px rgba(255, 200, 140, 0.8)) drop-shadow(0 0 30px rgba(255, 150, 190, 0.4));
     animation: float 5s ease-in-out infinite; }
-  h1 { margin: 0; font-family: "ZCOOL XiaoWei", serif; font-weight: normal; font-size: clamp(38px, 6vw, 60px); letter-spacing: 0.12em;
+  h1 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-weight: 600; font-size: clamp(38px, 6vw, 60px); letter-spacing: 0.12em;
     background: linear-gradient(90deg, #ffe7b0, #ffb8d8 60%, #c8b8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
     text-shadow: 0 0 30px rgba(255, 200, 160, 0.15); }
   h1 .nb { white-space: nowrap; display: inline-block; }
@@ -60,7 +58,7 @@
   .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .title { display: flex; align-items: center; gap: 10px; }
   .title .ic { font-size: 26px; }
-  .title h2 { margin: 0; font-family: "ZCOOL XiaoWei", serif; font-weight: normal; font-size: 28px; color: var(--accent); letter-spacing: 0.06em; white-space: nowrap; }
+  .title h2 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-weight: 600; font-size: 28px; color: var(--accent); letter-spacing: 0.06em; white-space: nowrap; }
   .title small { color: var(--dim); font-size: 13px; min-width: 0; }
   .desc { margin: 0; color: #ddd4f0; font-size: 14.5px; line-height: 1.7; flex: 1; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -79,7 +77,7 @@
     box-shadow: 0 0 16px rgba(232, 194, 122, 0.35), inset 0 0 12px rgba(232, 194, 122, 0.2); }
   .archive .door::before { content: ""; position: absolute; left: 50%; top: 16px; width: 14px; height: 14px; margin-left: -6px; border-radius: 50%; box-shadow: inset -5px 2px 0 0 #e8c27a; }
   .archive .txt { flex: 1; min-width: 0; }
-  .archive h2 { margin: 0; font-family: "ZCOOL XiaoWei", serif; font-weight: normal; font-size: 26px; color: #e8c27a; letter-spacing: 0.1em; }
+  .archive h2 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-weight: 600; font-size: 26px; color: #e8c27a; letter-spacing: 0.1em; }
   .archive p { margin: 4px 0 0; color: #ddd4f0; font-size: 14px; line-height: 1.7; }
   .archive .enter { flex: 0 0 auto; padding: 9px 18px; border-radius: 999px; font-weight: bold; font-size: 14px; color: #241634; background: #e8c27a; }
   @media (max-width: 520px) { .archive { flex-wrap: wrap; padding: 16px 18px; gap: 14px; } .archive .enter { margin-left: 66px; } }
@@ -96,7 +94,7 @@
 
   /* 影像放映厅：短片和网页动画 */
   .hall-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 26px 0 22px; padding-top: 30px; border-top: 1px solid var(--line); }
-  .hall-head h2 { margin: 0; font-family: "ZCOOL XiaoWei", serif; font-weight: normal; font-size: clamp(28px, 4vw, 36px); letter-spacing: 0.12em;
+  .hall-head h2 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px); letter-spacing: 0.12em;
     background: linear-gradient(90deg, #ffe7b0, #ffb8d8 60%, #c8b8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hall-head p { margin: 0; color: var(--dim); font-size: 14.5px; letter-spacing: 0.12em; }
   .thumb .reel { position: absolute; z-index: 1; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%;
@@ -109,7 +107,7 @@
   .player::backdrop { background: rgba(8, 5, 20, 0.82); backdrop-filter: blur(4px); }
   .player video { display: block; width: 100%; max-height: calc(100vh - 90px); background: #000; }
   .player .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 18px; }
-  .player .bar h3 { margin: 0; font-family: "ZCOOL XiaoWei", serif; font-weight: normal; font-size: 20px; letter-spacing: 0.08em; color: var(--gold); }
+  .player .bar h3 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.08em; color: var(--gold); }
   .player .close { padding: 7px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; color: var(--text);
     background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); }
   .player .close:hover, .player .close:focus-visible { background: rgba(255, 255, 255, 0.16); outline: none; }
