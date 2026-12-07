@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hitanorain 的游戏厅</title>
-<meta name="description" content="Hitanorain 做的网页游戏合集：欢乐连连看、观星者基金、织星、星叶守望、企鹅跑酷、Moon英语；还有影像放映厅里用代码渲染的短片《枯山水》《茶室》和网页动画《天外来客》。">
+<meta name="description" content="Hitanorain 做的网页游戏与创意作品合集：游戏厅、科学模拟馆《宇宙观测台》、以及影像放映厅里的代码渲染短片与网页动画。">
 <meta name="theme-color" content="#1b1636">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd27a'/%3E%3Cstop offset='1' stop-color='%23ff8fc8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%231b1636'/%3E%3Cpath d='M40 12a20 20 0 1 0 12 28A16 16 0 0 1 40 12z' fill='url(%23g)'/%3E%3Ccircle cx='46' cy='18' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -141,6 +141,10 @@
     <span class="enter">进馆 →</span>
   </a>
   <main class="grid" id="grid"></main>
+  <section aria-labelledby="sim-h">
+    <div class="hall-head"><h2 id="sim-h">科学模拟馆</h2><p>用代码实时演化的天体物理与宇宙探索</p></div>
+    <div class="grid" id="sims"></div>
+  </section>
   <section aria-labelledby="hall-h">
     <div class="hall-head"><h2 id="hall-h">影像放映厅</h2><p>用代码画出来的短片和动画</p></div>
     <div class="grid" id="demos"></div>
@@ -262,6 +266,31 @@
         <p class="desc">${g.desc}</p>
         <div class="tags">${g.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
         <div class="foot"><span class="device">${g.device}</span><span class="play">开始玩 <span aria-hidden="true">→</span></span></div>
+      </div>
+    </a>`).join('');
+
+  // 科学模拟馆：想加新的交互式科学/天文模拟，在这里加一项，并把 16:10 的截图放进 thumbs/
+  const SIMULATIONS = [
+    {
+      id: 'event-horizon', icon: '🪐', name: '宇宙观测台', en: 'Cosmic Observatory', accent: '#f6b352', badge: '天体物理实时模拟', isNew: true,
+      url: 'https://hitanorain.github.io/event-horizon/',
+      desc: '基于 WebGL2 与 GLSL 实时渲染的多尺度天体物理模拟平台，收录 8 大可交互宇宙场景：Kerr 自旋黑洞视界与引力透镜、太阳系近轨表面模拟、J2000 实测星座与 3D 光年景深、15.5 万颗恒星银河系、Laniakea 超星系团与 930 亿光年可观测宇宙网、脉冲星磁层、体积光线步进星云（Crab Nebula / Pillars of Creation / Ring Nebula）以及恒星潮汐撕裂事件。支持滚轮跨尺度无缝跃迁、实时参数调控与深空声景。',
+      tags: ['8 大宇宙场景', 'WebGL2 光线追踪', '跨尺度无缝缩放', '多波段光谱'], device: '🖥 电脑端推荐 · 鼠标拖拽与滚轮缩放',
+    },
+  ];
+  const sims = document.getElementById('sims');
+  sims.innerHTML = SIMULATIONS.map((s, i) => `
+    <a class="card" href="${s.url}" style="--accent:${s.accent};animation-delay:${0.08 + i * 0.1}s" aria-label="${s.name}">
+      <div class="thumb">
+        <img src="thumbs/${s.id}.jpg" alt="${s.name} 截图" loading="lazy" onerror="this.remove()">
+        <span class="badge">${s.badge}</span>
+        ${s.isNew ? '<span class="new">最近更新</span>' : ''}
+      </div>
+      <div class="body">
+        <div class="title"><span class="ic">${s.icon}</span><h2>${s.name}</h2><small>${s.en}</small></div>
+        <p class="desc">${s.desc}</p>
+        <div class="tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div class="foot"><span class="device">${s.device}</span><span class="play">进入观测 <span aria-hidden="true">→</span></span></div>
       </div>
     </a>`).join('');
 
